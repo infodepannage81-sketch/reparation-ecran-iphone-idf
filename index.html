@@ -72,7 +72,7 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:0 20px 110px}
 </style>
 <header><div><button id="back" hidden>‹ Retour</button><button id="shop" data-a="reset">Réparation Écran iPhone IDF</button><nav><button data-a="jump" data-v="marques">Téléphones</button><button data-a="jump" data-v="pannes">Réparations</button><button data-a="jump" data-v="zones">Zones</button><button data-a="jump" data-v="aide">FAQ</button></nav><button class="cta" data-a="jump" data-v="find">Réparer mon téléphone</button></div><div id="bar" style="padding:0;min-height:3px;margin:0"></div></header>
 <main id="app"></main><dialog id="preview" aria-labelledby="preview-title"></dialog>
-<footer>Service indépendant · Maquette sans réservation réelle · Communes issues de <a href="https://geo.api.gouv.fr/">l’API Découpage administratif</a><br>iPhone, Android et les noms de modèles sont des marques de leurs propriétaires respectifs.</footer>
+<footer>Service indépendant <span id="maquette">· Maquette sans réservation réelle </span>· Communes issues de <a href="https://geo.api.gouv.fr/">l’API Découpage administratif</a><br>iPhone, Android et les noms de modèles sont des marques de leurs propriétaires respectifs.</footer>
 
 <script src="devices.js"></script>
 <script>
@@ -81,7 +81,9 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:0 20px 110px}
 const CONFIG = {
   nom: 'Réparation Écran iPhone IDF',        // nom de l'atelier
   whatsapp: '',             // numéro au format international sans + : 33612345678
-  joursFermes: [0],         // 0 = dimanche, 1 = lundi...
+  // URL du relais Google qui transmet les demandes à Telegram. Vide = mode maquette
+  relais: 'https://script.google.com/macros/s/AKfycbw1VFGreeBEhYYZ1g2iAHfZQDUB86WB9ovcFWIKxEcRw7LkGPPY44lPGqEKP3HVCbErXw/exec',
+  joursFermes: [0],       // 0 = dimanche, 1 = lundi...
   datesFermees: ['2026-12-25','2027-01-01'], // jours fériés, congés
   ouverture: 10, fermeture: 19, dureeMinutes: 30, joursAffiches: 21
 };
@@ -215,7 +217,7 @@ function home(){return `
 <section id="aide"><h2>Questions fréquentes</h2>
 <details><summary>Comment identifier mon téléphone ?</summary>Sur iPhone, ouvrez Réglages → Général → Informations. Sur Android, ouvrez Paramètres → À propos du téléphone.</details>
 <details><summary>Mon modèle ne figure pas dans la liste. Que faire ?</summary>Saisissez son nom dans la recherche puis choisissez la saisie manuelle.</details>
-<details><summary>Mon rendez-vous est-il confirmé ?</summary>Cette maquette permet de préparer et copier une demande. Aucun créneau n’est réservé et aucune coordonnée n’est envoyée.</details></section>`}
+<details><summary>Mon rendez-vous est-il confirmé ?</summary>${CONFIG.relais?'Non, pas tout de suite. Votre demande est transmise à l’atelier, qui vous rappelle pour confirmer le créneau.':'Cette maquette permet de préparer et copier une demande. Aucun créneau n’est réservé et aucune coordonnée n’est envoyée.'}</details></section>`}
 function suggest(){
  const v=norm($('find').value),box=$('matches');
  const found=models.filter(m=>norm(full(m)).includes(v)||norm(m.name).includes(v)).sort((a,b)=>full(a).length-full(b).length).slice(0,5);
@@ -239,14 +241,14 @@ const VIEWS={
   issue: () => title('Que lui arrive-t-il ?', esc(phoneName()) + '. Plusieurs choix possibles.')
     + `<div class="opts">${ISSUES.map(([n, p]) => `<button class="opt" data-a="issue" data-v="${n}" aria-pressed="${S.issues.includes(n)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>${n}</button>`).join('')}</div>` + dock('Choisir un créneau', S.issues.length, 'toslot'),
   slot: () => { const ds = days(); if (!ds.includes(S.day)) { S.day = ds[0]; S.hour = ''; }
-    return title('Quand êtes-vous disponible ?', 'Simulation sans réservation · '+longDay(S.day).replace(/^./, c => c.toUpperCase()))
+    return title('Quand êtes-vous disponible ?', (CONFIG.relais?'':'Simulation sans réservation · ')+longDay(S.day).replace(/^./, c => c.toUpperCase()))
     + `<div class="days">${ds.map(d => { const o = fromIso(d); return `<button class="day" data-a="day" data-v="${d}" aria-label="${longDay(d)}" aria-pressed="${d === S.day}"><span>${o.toLocaleDateString('fr-FR',{weekday:'short'})}</span><b>${o.getDate()}</b><span>${o.toLocaleDateString('fr-FR',{month:'short'})}</span></button>`; }).join('')}</div>
     <div class="hours">${hours(S.day).map(h => `<button class="hour" data-a="hour" data-v="${h}" aria-pressed="${h === S.hour}">${h}</button>`).join('')}</div>` + dock('Continuer', S.hour, 'toinfo'); },
   info: () => title('Vos coordonnées', `${esc(phoneName())}, ${longDay(S.day)} à ${S.hour}.`)
-    + `<form id="fi"><p>Maquette de démonstration. Utilisez des coordonnées fictives. Aucun envoi ne sera effectué.</p><label>Département<select id="zone" required><option value="">Choisir</option>${zones.map(z=>`<option ${S.zone===z?"selected":""}>${z}</option>`).join("")}</select></label><label>Commune ou arrondissement<select required id="city"><option value="">Choisir</option>${options(S.zone)}</select></label><label>Nom<input id="name" autocomplete="name" maxlength="80" value="${esc(S.name)}"></label><label>Numéro de téléphone<input id="tel" type="tel" autocomplete="tel" maxlength="25" value="${esc(S.tel)}"></label><label>Une précision ? (facultatif)<textarea id="note" rows="3" maxlength="400">${esc(S.note)}</textarea></label><p class="err" id="err" role="alert"></p><button class="go">Voir le récapitulatif</button></form>`,
-  done: () => title(CONFIG.whatsapp ? 'Plus qu’un geste.' : 'Votre récapitulatif.', CONFIG.whatsapp ? 'Envoyez votre demande sur WhatsApp : l’atelier vous confirme le créneau.' : 'Démonstration. Aucun rendez-vous réservé. Copiez votre demande pour la conserver.')
+    + `<form id="fi"><p>${CONFIG.relais?'Vos coordonnées servent uniquement à traiter votre demande. Rien n’est envoyé avant votre validation au récapitulatif.':'Maquette de démonstration. Utilisez des coordonnées fictives. Aucun envoi ne sera effectué.'}</p><label>Département<select id="zone" required><option value="">Choisir</option>${zones.map(z=>`<option ${S.zone===z?"selected":""}>${z}</option>`).join("")}</select></label><label>Commune ou arrondissement<select required id="city"><option value="">Choisir</option>${options(S.zone)}</select></label><label>Nom<input id="name" autocomplete="name" maxlength="80" value="${esc(S.name)}"></label><label>Numéro de téléphone<input id="tel" type="tel" autocomplete="tel" maxlength="25" value="${esc(S.tel)}"></label><label>Une précision ? (facultatif)<textarea id="note" rows="3" maxlength="400">${esc(S.note)}</textarea></label><p class="err" id="err" role="alert"></p><button class="go">Voir le récapitulatif</button></form>`,
+  done: () => title(CONFIG.whatsapp ? 'Plus qu’un geste.' : 'Votre récapitulatif.', CONFIG.whatsapp ? 'Envoyez votre demande sur WhatsApp : l’atelier vous confirme le créneau.' : CONFIG.relais ? 'Vérifiez puis envoyez votre demande. L’atelier vous rappelle pour confirmer le créneau.' : 'Démonstration. Aucun rendez-vous réservé. Copiez votre demande pour la conserver.')
     + `<div class="ticket">${phone(S.model)}<dl>${recap().map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></div>
-    <div class="acts">${CONFIG.whatsapp ? `<a class="go" target="_blank" rel="noopener" href="https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(recapText())}">Envoyer sur WhatsApp</a>` : ''}<button class="ghost" data-a="copy">Copier le récapitulatif</button><button class="ghost" data-a="reset">Nouvelle réservation</button></div>`
+    <p id="envoi" role="status"></p><div class="acts">${CONFIG.relais ? '<button class="go" data-a="send">Envoyer ma demande</button>' : ''}${CONFIG.whatsapp ? `<a class="go" target="_blank" rel="noopener" href="https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(recapText())}">Envoyer sur WhatsApp</a>` : ''}<button class="ghost" data-a="copy">Copier le récapitulatif</button><button class="ghost" data-a="reset">Nouvelle réservation</button></div>`
 };
 const PCT = {start:0,place:5,choose:10, brand:15, model:30, other:35, issue:50, slot:68, info:85, done:100};
 const prev = () => ({place:'start',choose:'place',brand:'start', model:S.zone?'choose':'start', other:'model', issue: S.other ? 'other' : 'model', slot:'issue', info:'slot', done:'info'})[S.step];
@@ -282,6 +284,19 @@ const ACT = {
   hour: v => { S.hour = v; press('.hour', v); document.querySelector('.dock .go').disabled = false; },
   toinfo: () => go('info'),
   reset: () => { S = fresh(); go('start'); },
+  send: async (v, b) => {
+    if (b.disabled) return;
+    const say = t => { if ($('envoi')) $('envoi').textContent = t; };
+    b.disabled = true; b.textContent = 'Envoi…'; say('');
+    try {
+      // text/plain : évite la requête préalable CORS, que Google Apps Script ne gère pas
+      const r = await fetch(CONFIG.relais, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({model:phoneName(), issue:S.issues.join(', '), zone:S.zone, city:S.city, slot:`${longDay(S.day)} à ${S.hour}`, name:S.name.trim(), tel:S.tel.trim(), note:S.note.trim()}), signal:AbortSignal.timeout(20000)});
+      if (!(await r.json()).ok) throw new Error('refus du relais');
+      b.textContent = 'Demande envoyée'; say('Demande transmise. L’atelier vous rappelle pour confirmer le créneau.');
+    } catch {
+      b.disabled = false; b.textContent = 'Réessayer'; say('L’envoi n’a pas pu être confirmé. Réessayez ou copiez le récapitulatif.');
+    }
+  },
   copy: (v, b) => navigator.clipboard.writeText(recapText()).then(() => b.textContent = 'Copié', () => b.textContent = 'Copie impossible')
 };
 document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b) ACT[b.dataset.a](b.dataset.v, b); });
@@ -293,10 +308,11 @@ document.addEventListener('submit', e => {
   e.preventDefault();
   if (e.target.id === 'fo') { if (!S.other.trim()) return $('err').textContent = 'Indiquez votre modèle.'; S.model = S.other.trim(); if(S.os==='android'&&S.filter&&!norm(S.model).startsWith(norm(S.filter)))S.model=S.filter+' '+S.model; return go('issue'); }
   S.zone=$('zone').value;S.city=$('city').value;if (!S.name.trim()) return $('err').textContent = 'Indiquez votre nom.';
-  if (S.tel.replace(/\D/g, '').length < 9) return $('err').textContent = 'Vérifiez votre numéro de téléphone.';
+  if (S.tel.replace(/\D/g, '').length < 9 || !/^[+0-9 .()-]{9,25}$/.test(S.tel.trim())) return $('err').textContent = 'Vérifiez votre numéro de téléphone.';
   go('done');
 });
 
+if (CONFIG.relais) $('maquette').remove();
 draw();
 }
 </script>
