@@ -22,3 +22,15 @@ p{margin:8px 0}
 .liens a:hover{background:#edf3ff}
 .communes{font-size:15px;color:#53627b;max-width:none!important}
 footer{border-top:1px solid #dfe5ef;padding:22px 20px 40px;text-align:center;font-size:14px;color:#53627b}
+/* Orange, WhatsApp, cartes */
+.plein{background:#ff8a2a;border-color:#ff8a2a;color:#0c1b38}.plein:hover{background:#ff9d4d}
+h1:after{content:"";display:block;width:72px;height:5px;border-radius:9px;background:#ff8a2a;margin-top:16px}
+.cartes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}.cartes div{background:#fff6ee;border-radius:18px;padding:20px 22px;display:flex;flex-direction:column}.cartes h3{margin:0 0 4px}.cartes p{font-size:16px;line-height:1.55}.cartes a{margin-top:auto;padding:8px 0;font-weight:600}
+@media(max-width:800px){.cartes{grid-template-columns:1fr}}
+footer{padding-bottom:96px}.bandeau{margin:0;padding:8px 16px;background:#0c1b38;color:#fff;text-align:center;font-size:14px;line-height:1.4}.bandeau b{color:#ffa45c}
+.wa{position:fixed;right:18px;bottom:18px;z-index:5;display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 20px 0 16px;border-radius:99px;background:#0b7a3e;color:#fff;font-weight:650;font-size:16px;text-decoration:none;box-shadow:0 8px 24px #0c1b3840}.wa:hover{background:#086432}.wa svg{width:26px;height:26px;fill:currentColor;flex:none}
+.atouts{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.atouts li{background:#fff0e3;border-radius:99px;padding:7px 15px;font-size:15px;font-weight:600}
+.galerie{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,210px));gap:14px;margin:18px 0}.galerie figure{margin:0;background:#f5f6f9;border-radius:20px;padding:20px 6px 16px;text-align:center}.galerie img{height:230px;width:auto;display:block;margin:auto}.galerie figcaption{font-weight:600;font-size:16px;margin-top:10px}.noms{list-style:none;margin:14px 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.noms li{border:1px solid #dfe5ef;border-radius:99px;padding:6px 15px;font-weight:600;font-size:15px}
+.symptomes{grid-template-columns:repeat(2,1fr)}
+@media(max-width:800px){.symptomes{grid-template-columns:1fr}}
+@media(max-width:520px){.galerie{grid-template-columns:1fr 1fr;gap:10px}.galerie img{height:200px}}
