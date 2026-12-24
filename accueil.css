@@ -56,3 +56,42 @@ summary{cursor:pointer;color:var(--ink);font-weight:600}
 #app[data-step=place]{text-align:center}#app[data-step=place] #city{margin:30px auto}
 #shop{text-align:left;line-height:1.15;max-width:212px}#shop:before{flex:none}
 @media(max-width:1020px){nav{display:none}}@media(max-width:720px){header .cta{font-size:12px;max-width:110px;line-height:1.2}#shop{max-width:180px}#app[data-step=start]{padding:22px 16px 40px}.hero img{object-fit:contain;aspect-ratio:1.5}.hero h1{font-size:clamp(34px,9vw,48px)}}
+/* Orange, WhatsApp, avis */
+:root{--orange:#ff8a2a;--orange-texte:#b8430a}
+.cta,#app .go:not(:disabled),dialog .go{background:var(--orange);color:#0c1b38!important}
+.cta:hover,#app .go:not(:disabled):hover{background:#ff9d4d}
+.finder>button{background:var(--orange);color:#0c1b38}
+.hero em{background:linear-gradient(var(--orange),var(--orange)) 0 96%/100% .09em no-repeat}
+.tag{color:var(--orange-texte)}.tag:before{background:var(--orange);box-shadow:0 0 0 5px #fff0e3}
+#bar{background:var(--orange)}
+.repairs svg,.asap svg{color:var(--orange-texte);stroke:currentColor}
+.asap{background:#fff3e8}
+.contact{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.hero .contact .appel{margin:0}.appel.verte{border-color:#0b7a3e;color:#0b7a3e}.appel.verte svg{fill:currentColor}
+.preuve{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:6px 0;color:var(--ink);font-size:15px;font-weight:600;text-decoration:none}.preuve span{color:#c96a00;letter-spacing:1px}.preuve:hover{text-decoration:underline}
+#app~.wa{transition:bottom .2s}#app:not([data-step=start])~.wa{bottom:104px;width:54px;padding:0;justify-content:center;font-size:0;gap:0}#app[data-step=info]~.wa,#app[data-step=done]~.wa{display:none}
+@media(max-width:380px){.contact .appel{width:100%;justify-content:center}}.bandeau{margin:0;padding:8px 16px;background:#0c1b38;color:#fff;text-align:center;font-size:14px;line-height:1.4}.bandeau b{color:#ffa45c}
+.wa{position:fixed;right:18px;bottom:18px;z-index:5;display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 20px 0 16px;border-radius:99px;background:#0b7a3e;color:#fff;font-weight:650;font-size:16px;text-decoration:none;box-shadow:0 8px 24px #0c1b3840}.wa:hover{background:#086432}.wa svg{width:26px;height:26px;fill:currentColor;flex:none}
+/* Devis express, lieux */
+.chiffres small{grid-column:1/-1;color:var(--mute);font-size:13px}
+.devis{display:grid;grid-template-columns:1fr 1.7fr;gap:34px;align-items:center;background:#fff3e8;border:2px solid #ffc894;border-radius:28px;padding:32px 34px}.devis p{color:#4c4a52;margin:10px 0 0}
+.devis form{max-width:none;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.devis input,.devis select{width:100%;background-color:#fff;border:1px solid #dcc4ae;border-radius:12px;min-height:50px}.devis .go{align-self:end;gap:10px;border-radius:14px;min-height:50px;padding:10px 16px}.devis .go svg{width:23px;height:23px;fill:currentColor;flex:none}
+.lieux{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}.lieux p{margin:0;display:flex;align-items:center;gap:12px;font-weight:600;padding:18px 20px;border-radius:18px;background:#edf3ff}.lieux svg{width:30px;height:30px;flex:none;color:var(--orange-texte)}
+@media(max-width:940px){.devis{grid-template-columns:1fr;gap:20px}.lieux{grid-template-columns:1fr 1fr;gap:9px}}
+@media(max-width:720px){.devis{padding:22px 18px}.devis form{grid-template-columns:1fr}.lieux p{padding:14px;font-size:15px}}
+#app[data-step=start] .hero h1{margin:14px 0;max-width:none}
+/* Vitrine iPhone, etapes */
+.vitrine{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.vitrine button{background:#f5f6f9;border-radius:24px;padding:26px 10px 20px;display:grid;justify-items:center;gap:12px;font-size:17px;border:2px solid transparent;transition:border-color .2s,transform .25s}.vitrine button:hover{border-color:var(--orange);transform:translateY(-4px)}.vitrine img{height:250px;width:auto}.vitrine b{font-weight:650;letter-spacing:-.02em}
+.autres-marques{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:22px}.autres-marques p{margin:0 8px 0 0;font-weight:600}.autres-marques button{border:1px solid #cfd8e6;border-radius:99px;min-height:44px;padding:0 18px;font-weight:600;font-size:15px}.autres-marques button:hover{background:#fff3e8;border-color:var(--orange)}
+.etapes{list-style:none;counter-reset:e;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.etapes li{counter-increment:e;color:#52617a;font-size:16px;line-height:1.55}.etapes li:before{content:counter(e);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--orange);color:#0c1b38;font-weight:750;font-size:19px;margin-bottom:14px}.etapes b{display:block;color:var(--ink);font-size:19px;letter-spacing:-.02em;margin-bottom:4px}
+@media(max-width:940px){.vitrine{grid-template-columns:repeat(2,1fr);gap:10px}.vitrine img{height:200px}.vitrine button{padding:18px 6px 16px;font-size:16px;border-radius:20px}.autres-marques p{width:100%}}
+@media(max-width:720px){.etapes{grid-template-columns:1fr;gap:20px}.etapes li{display:grid;grid-template-columns:44px 1fr;column-gap:14px}.etapes li:before{grid-row:1/3}}
+/* Carrousel */
+.g{width:22px;height:22px;flex:none}.preuve .g{width:19px;height:19px}
+.avis{background:linear-gradient(135deg,#0c1b38,#173a86);color:#fff;border-radius:28px;padding:38px 0 22px;text-align:center;overflow:hidden}.avis h2{padding:0 18px}
+.etoiles{color:#c96a00;font-size:22px;letter-spacing:3px;line-height:1}.note{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;margin:18px 0 6px;font-size:clamp(26px,3.4vw,36px);letter-spacing:-.03em}.note .etoiles{color:#ff9d3c;font-size:.85em}.note .g{width:42px;height:42px;padding:8px;border-radius:50%;background:#fff}
+.avis .source{color:#d3def5;font-size:15px;margin:0 auto;padding:0 18px;max-width:620px}
+.piste{list-style:none;position:relative;display:flex;gap:16px;margin:24px 0 10px;padding:4px 24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:24px;scrollbar-width:none;text-align:left}.piste::-webkit-scrollbar{display:none}
+.piste li{flex:0 0 calc((100% - 32px)/3);scroll-snap-align:start;background:#fff;color:var(--ink);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:14px}.piste blockquote{margin:0;font-size:18px;line-height:1.5;overflow-wrap:anywhere}
+.qui{display:flex;align-items:center;gap:12px}.qui b{flex:1;font-size:17px}.qui i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#fff0e3;color:var(--orange-texte);font:700 19px/1 inherit;font-style:normal;font-weight:700}
+.points{display:flex;justify-content:center;align-items:center;gap:8px}.points button{min-width:48px;min-height:48px;color:#fff;font-size:22px;border-radius:50%}.points button:hover{background:#ffffff1f}.points .pause{font-size:15px;border-radius:12px;padding:0 12px;text-decoration:underline}.avis :focus-visible{outline-color:#ffb67a}
+@media(max-width:940px){.piste li{flex-basis:calc((100% - 16px)/2)}}@media(max-width:640px){.piste{padding:4px 18px;gap:12px;scroll-padding:18px}.piste li{flex-basis:88%;padding:20px}}

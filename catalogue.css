@@ -86,3 +86,10 @@ header #bar{height:2px!important}
 #tiles .model-card{scroll-margin-top:155px}
 @media(max-width:580px){#tiles .model-card{scroll-margin-top:205px}}
 @media(max-height:650px){#preview{padding:16px}#preview h2{font-size:20px}#preview .device{height:50dvh;margin:12px auto}#preview .go{padding:10px 12px}}
+/* Catalogue : photos puis noms */
+#tiles .avec-photo{grid-template-columns:repeat(4,1fr)}#tiles .avec-photo .tile,#tiles .avec-photo .tile:hover{background:#f5f6f9}#tiles .avec-photo .device{height:200px;object-fit:contain;filter:none}
+.autres{margin:30px 0 12px!important}
+#tiles .noms{grid-template-columns:repeat(4,1fr);gap:10px}#tiles .noms .tile{min-height:0;padding:16px 12px;border-radius:14px;gap:2px;flex-direction:column;justify-content:center}
+.family img.device{mix-blend-mode:multiply;filter:none}.marques-android{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:0 18px}.marques-android i{font-style:normal;font-size:16px;font-weight:600;background:#ffffffb8;border-radius:99px;padding:6px 14px}
+.ticket img.device{width:auto;height:150px!important;mix-blend-mode:multiply}
+@media(max-width:760px){#tiles .avec-photo,#tiles .noms{grid-template-columns:repeat(2,1fr)}#tiles .avec-photo .device{height:170px}.marques-android i{font-size:14px;padding:4px 10px}.marques-android{gap:6px;padding:0 8px}}
