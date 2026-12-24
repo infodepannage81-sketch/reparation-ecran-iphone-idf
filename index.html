@@ -520,6 +520,9 @@ document.addEventListener('submit', e => {
   if (h?.step && h.step !== 'start') { try { const d = JSON.parse(sessionStorage.getItem('demande')); if (d) S = {...fresh(), ...d}; } catch {} S.step = ready(h.step) ? h.step : 'start'; } }
 history.replaceState({step:S.step, depth}, '');
 draw(); /* Menu : un lien vers une section de l'accueil ferme le panneau et y descend */ const menu = document.querySelector('.menu'); document.addEventListener('click', e => { const a = e.target.closest('.menu a'); if (a) { const v = a.getAttribute('href'); if (v === './' || v.startsWith('./#')) { e.preventDefault(); menu.open = false; if (v === './') scrollTo(0, 0); else ACT.jump(v.slice(3)); } } else if (menu.open && !e.target.closest('.panneau,summary')) menu.open = false; }); document.addEventListener('keydown', e => { if (e.key === 'Escape') menu.open = false; }); if (S.step === 'start' && location.hash.length > 1) $(location.hash.slice(1))?.scrollIntoView();
+/* Sur telephone, le rond WhatsApp attend que les boutons Appeler et WhatsApp soient sortis de l'ecran */
+{ const wa = document.querySelector('a.wa'), voir = () => { const c = document.querySelector('.contact')?.getBoundingClientRect(); wa.style.visibility = innerWidth <= 560 && c && c.height && c.top < innerHeight && c.bottom > 60 ? 'hidden' : ''; };
+  addEventListener('scroll', voir, {passive:true}); addEventListener('resize', voir); new MutationObserver(voir).observe(document.getElementById('app'), {childList:true}); voir(); }
 }
 </script>
 <style>@media (prefers-reduced-motion:reduce){#hello .w{display:none}#hello .b{opacity:1}}</style>
