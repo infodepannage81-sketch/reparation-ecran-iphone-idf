@@ -4,7 +4,7 @@ body{font-family:Inter,"Segoe UI",sans-serif}
 header{background:#fff;z-index:10}
 header>div:first-child{max-width:1220px;height:76px;gap:22px}
 #shop{font-size:18px;font-weight:850;padding:0;letter-spacing:-.7px}
-#shop:before{mask:none;content:"+";display:grid;place-content:center;color:white;font:900 34px/1 Arial;width:34px;height:34px;border-radius:10px}
+#shop:before{mask:none;content:"";background:url(logo.svg) center/contain no-repeat;width:36px;height:36px}
 nav{display:flex;gap:24px;margin:auto}
 nav button,.line button{font-size:15px;font-weight:600}
 nav button:hover,.line button{color:var(--blue)}
@@ -50,7 +50,7 @@ section{scroll-margin-top:96px}
 details{border-bottom:1px solid #dde4ee;padding:18px 0;max-width:none}
 summary{cursor:pointer;color:var(--ink);font-weight:600}
 @media(max-width:940px){nav{display:none}.brands,.zonegrid{grid-template-columns:repeat(2,1fr)}.brands i{max-width:104px}.hero h1{font-size:42px}.repairs{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:720px){.hero,.split{grid-template-columns:1fr;gap:22px}.hero img,.split img{height:auto;aspect-ratio:1.55}.hero h1{font-size:clamp(36px,9vw,48px)}.hero p,.split p{font-size:16px}.tag{font-size:10px}header>div:first-child{height:64px;gap:6px;padding:0 14px}#shop{font-size:15px}#shop:before{width:26px;height:27px;font-size:25px}.cta{font-size:13px;padding:11px}.line button{font-size:13px}.brands,.repairs,.zonegrid{gap:9px}.brands button{padding:14px;height:145px}.brands i{top:48%;right:10%}.brands i:before{box-shadow:0 16px #132038,15px 8px #132038}.brands b{font-size:18px}.repairs button,.zonegrid button{padding:12px 8px;font-size:13px;gap:7px}.repairs svg{flex:none;width:20px}#app section+section{margin-top:36px}header:has(#back:not([hidden])) .cta{display:none}.split img{order:2}.finder{margin-top:16px}.finder #find{font-size:16px}.finder svg{margin-left:4px}.finder{gap:5px}}
+@media(max-width:720px){.hero,.split{grid-template-columns:1fr;gap:22px}.hero img,.split img{height:auto;aspect-ratio:1.55}.hero h1{font-size:clamp(36px,9vw,48px)}.hero p,.split p{font-size:16px}.tag{font-size:10px}header>div:first-child{height:64px;gap:6px;padding:0 14px}#shop{font-size:15px}#shop:before{width:30px;height:30px}.cta{font-size:13px;padding:11px}.line button{font-size:13px}.brands,.repairs,.zonegrid{gap:9px}.brands button{padding:14px;height:145px}.brands i{top:48%;right:10%}.brands i:before{box-shadow:0 16px #132038,15px 8px #132038}.brands b{font-size:18px}.repairs button,.zonegrid button{padding:12px 8px;font-size:13px;gap:7px}.repairs svg{flex:none;width:20px}#app section+section{margin-top:36px}header:has(#back:not([hidden])) .cta{display:none}.split img{order:2}.finder{margin-top:16px}.finder #find{font-size:16px}.finder svg{margin-left:4px}.finder{gap:5px}}
 #zone{display:block;width:100%;margin:8px 0 16px;padding:14px;border:1px solid #ccd4e0;border-radius:12px;font:inherit;background:white}#app[data-step=choose]{text-align:center}
 #city{display:block;width:100%;max-width:480px;padding:14px;border:1px solid #ccd4e0;border-radius:12px;font:inherit;background:white;margin:14px 0}
 #app[data-step=place]{text-align:center}#app[data-step=place] #city{margin:30px auto}
