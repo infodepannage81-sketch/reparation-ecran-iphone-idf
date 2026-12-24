@@ -148,3 +148,4 @@ body header{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
 .ordis svg{width:30px;height:30px;box-sizing:content-box;padding:12px;margin-bottom:10px;border-radius:14px;background:#eaf1ff;color:var(--blue)}.ordis b{font-size:19px;line-height:1.25;letter-spacing:-.02em}.ordis span{color:var(--mute);font-size:15px;line-height:1.45}
 .choix-ordi{width:100%;margin-top:14px}.choix-ordi small{display:block;margin-top:2px;color:var(--mute);font-size:15px;font-weight:400}
 @media(max-width:1120px){nav{gap:16px}}@media(max-width:940px){.ordis{grid-template-columns:1fr 1fr;gap:10px}}@media(max-width:720px){.ordis a{padding:16px}.ordis b{font-size:17px}.ordis span{font-size:14px}.ordis svg{padding:9px;width:24px;height:24px}#ordinateur .cta{width:100%;font-size:15px;min-height:52px}}
+@media(max-width:560px){.contact .appel{width:100%;justify-content:center;box-sizing:border-box}}
