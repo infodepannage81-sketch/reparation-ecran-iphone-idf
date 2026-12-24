@@ -38,3 +38,12 @@ body:has(#app:not([data-step=start])) .rubriques,body:has(#app:not([data-step=st
 /* Urgence, sous le titre */
 #app .hero .urgence,.tete .urgence{display:table;margin:16px 0;padding:8px 14px;border:1px solid #ffa45c;border-radius:12px;background:#ff8a2a24;color:#fff;font-size:16px;font-weight:550;line-height:1.35;text-wrap:balance}
 .urgence b{color:#ffa45c;font-weight:750}
+/* Boutons facon bulles de SMS iPhone : arrondi, reflet, pointe, rebond au toucher */
+body :is(.cta,.go,.plein,.vide,.res,.tel,.carte button,.appel,.ghost,.opt,.hour,.day,.family,.repairs button,.zonegrid button,.autres-marques button,.rubriques a,.rubriques button,.points button,.finder>button,a.wa){transition:transform .34s cubic-bezier(.3,1.35,.5,1),box-shadow .2s,background-color .2s;-webkit-tap-highlight-color:transparent}
+body :is(.cta,.go,.plein,.vide,.res,.tel,.carte button,.appel,.ghost,.opt,.hour,.day,.family,.repairs button,.zonegrid button,.autres-marques button,.rubriques a,.rubriques button,.points button,.finder>button,a.wa):active:not(:disabled){transform:scale(.96);transition:transform .1s ease-out}
+body :is(.cta,.go,.plein,.carte button,.hero .appel){position:relative;border-radius:24px!important;background-image:linear-gradient(#ffffff38,#fff0 55%)!important;box-shadow:0 6px 16px #0c1b3826}
+body :is(.cta,.go:not(:disabled),.plein,.hero .appel)::after{content:"";position:absolute;right:-5px;bottom:-1px;width:22px;height:20px;background-color:inherit;clip-path:path("M4 0H17V7C17 13 19 17 22 19C16 21 9 19 4 14Z");pointer-events:none}
+body :is(.repairs button,.zonegrid button,.opt,.rubriques a,.rubriques button){border-radius:22px}
+body :is(.hour,.tel,.reserver a){border-radius:20px}
+body .finder>button{border-radius:50%;width:46px;height:46px}
+@media(prefers-reduced-motion:reduce){body :is(.cta,.go,.plein,.vide,.res,.tel,.carte button,.appel,.ghost,.opt,.hour,.day,.family,.repairs button,.zonegrid button,.autres-marques button,.rubriques a,.rubriques button,.points button,.finder>button,a.wa){transition:none}body :is(.cta,.go,.plein,.vide,.res,.tel,.carte button,.appel,.ghost,.opt,.hour,.day,.family,.repairs button,.zonegrid button,.autres-marques button,.rubriques a,.rubriques button,.points button,.finder>button,a.wa):active:not(:disabled){transform:none;opacity:.75}}
