@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://reparation-ecran-iphone-a-domicile-idf.fr/sitemap.xml
