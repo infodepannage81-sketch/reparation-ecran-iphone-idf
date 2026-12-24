@@ -150,3 +150,4 @@ body header{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
 @media(max-width:1120px){nav{gap:16px}}@media(max-width:940px){.ordis{grid-template-columns:1fr 1fr;gap:10px}}@media(max-width:720px){.ordis a{padding:16px}.ordis b{font-size:17px}.ordis span{font-size:14px}.ordis svg{padding:9px;width:24px;height:24px}#ordinateur .cta{width:100%;font-size:15px;min-height:52px}}
 @media(max-width:560px){.contact .appel{width:100%;justify-content:center;box-sizing:border-box}}
 @media(max-width:560px){.wa{width:58px;height:58px;min-height:0;padding:0;justify-content:center;gap:0;font-size:0;right:14px;bottom:14px}.wa svg{width:30px;height:30px}}
+.avis .plus-avis{text-align:center;margin:12px 0 0}.avis .plus-avis a{display:inline-block;min-height:44px;line-height:44px;padding:0 20px;border:1px solid #ffffff80;border-radius:12px;color:#fff;font-weight:700;text-decoration:none}
