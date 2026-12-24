@@ -151,3 +151,23 @@ body header{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
 @media(max-width:560px){.contact .appel{width:100%;justify-content:center;box-sizing:border-box}}
 @media(max-width:560px){.wa{width:58px;height:58px;min-height:0;padding:0;justify-content:center;gap:0;font-size:0;right:14px;bottom:14px}.wa svg{width:30px;height:30px}}
 .avis .plus-avis{text-align:center;margin:12px 0 0}.avis .plus-avis a{display:inline-block;min-height:44px;line-height:44px;padding:0 20px;border:1px solid #ffffff80;border-radius:12px;color:#fff;font-weight:700;text-decoration:none}
+/* Demande courte */
+.hero .rappel{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;margin-top:18px;font-size:18px;border-radius:16px}
+.hero .ou{margin:14px 0 0;font-size:15px}
+.hero .ou+.finder{margin-top:10px}
+#devis{scroll-margin-top:90px}
+.devis .wa-devis,#app .devis .wa-devis:not(:disabled){background:#0b7a3b;color:#fff!important}
+#app .devis .wa-devis:not(:disabled):hover{background:#096631}
+.devis .legal{grid-column:1/-1;margin:0;font-size:14px}
+/* Téléphone : page plus courte */
+@media(max-width:560px){
+.vitrine{display:flex!important;overflow-x:auto;scroll-snap-type:x proximity;gap:10px;padding-bottom:10px}
+.vitrine>button{flex:0 0 42%;scroll-snap-align:start}
+.js footer .secteurs{display:block}
+.js footer .secteurs .col{display:block}
+.js footer .secteurs .col b{display:flex;justify-content:space-between;align-items:center;min-height:48px;margin:0;cursor:pointer;border-bottom:1px solid #ffffff26}
+.js footer .col b::after{content:"+";font-size:22px;font-weight:400}
+.js footer .col.ouvert b::after{content:"–"}
+.js footer .col a{display:block}
+.js footer .col:not(.ouvert) a{display:none}
+}

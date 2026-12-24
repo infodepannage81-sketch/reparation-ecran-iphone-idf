@@ -17,7 +17,7 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;
 :focus-visible{outline:3px solid var(--link);outline-offset:3px}h1:focus{outline:0}
 h1{font-size:clamp(34px,7vw,52px);line-height:1.05;letter-spacing:-.03em;font-weight:700;margin:0;text-wrap:balance}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style><link rel="stylesheet" href="catalogue.css?v=3"><link rel="stylesheet" href="accueil.css?v=13"><link rel="stylesheet" href="menu.css?v=2"></head><body>
+</style><link rel="stylesheet" href="catalogue.css?v=3"><link rel="stylesheet" href="accueil.css?v=14"><link rel="stylesheet" href="menu.css?v=2"></head><body>
 
 <style>
 #hello{position:fixed;inset:0;z-index:9;display:grid;place-items:center;width:100%;color:#fff;background:linear-gradient(160deg,#0050d8,#1687ff 55%,#6fd0ff);transition:transform .9s cubic-bezier(.7,0,.2,1),border-radius .9s}
@@ -260,7 +260,7 @@ function days() {
   return out;
 }
 const phoneName = () => S.os === 'iphone' || S.os === 'ordi' || S.model.startsWith(S.brand) || S.brand === 'Autre marque' || S.other ? S.model : S.brand + ' ' + S.model;
-const recap = () => [[estOrdi() ? 'Ordinateur' : 'Téléphone', phoneName()], ['Secteur',S.zone+' · '+S.city],['Adresse',S.address.trim()],['Panne', S.issues.join(', ')], ['Rendez-vous', quand()], ['Nom', S.name], ['Contact', S.tel], ...(S.note ? [['Précision', S.note]] : []), ...(S.photos.length ? [['Photos', String(S.photos.length)]] : [])];
+const recap = () => [[estOrdi() ? 'Ordinateur' : 'Téléphone', phoneName()], ['Secteur',[S.zone,S.city].filter(Boolean).join(' · ')],['Adresse',S.address.trim()],['Panne', S.issues.join(', ')], ['Rendez-vous', quand()], ['Nom', S.name], ['Contact', S.tel], ...(S.note ? [['Précision', S.note]] : []), ...(S.photos.length ? [['Photos', String(S.photos.length)]] : [])].filter(r => r[1]);
 const recapText = () => 'Bonjour, je souhaite réserver une réparation.\n' + recap().map(r => r.join(' : ')).join('\n');
 
 /* Photos : réduites sur le téléphone du client avant l'envoi, gardées en base64 JPEG */
@@ -337,15 +337,17 @@ const models=[...appleRows,...droidRows];
 function home(){return `
 <section class="hero"><div>
 <h1 tabindex="-1">Réparation écran iPhone <em>à domicile</em></h1><p class="urgence"><b>Urgence 24h/24 et 7j/7</b> à Paris et en Île-de-France</p>
-<p>Écran cassé, batterie usée ? Choisissez votre modèle et un créneau. Un technicien intervient en moins de 45 minutes, chez vous, au bureau ou à l’hôtel.</p>
+<p>Un technicien vient chez vous, au bureau ou à l’hôtel, en moins de 45 minutes.</p>
+<button class="cta rappel" data-a="jump" data-v="devis">Être rappelé tout de suite</button><p class="ou">ou choisissez votre modèle et votre créneau</p>
 <div class="finder">${loupe}<input id="find" autocomplete="off" aria-label="Rechercher un modèle" placeholder="iPhone 13, Galaxy S24…"><button data-a="find" aria-label="Rechercher">→</button><div id="matches" hidden></div></div><div class="contact">${appel}${wa('WhatsApp', 'Bonjour, j’ai besoin d’une réparation de téléphone.')}</div><button class="preuve" data-a="jump" data-v="avis">${logoG}<span aria-hidden="true">★★★★★</span>4,9 sur 5, 185 avis de l’atelier</button>
 </div><img src="camion.jpg?v=4" alt="Technicien réparant un iPhone devant une cliente, près du camion Réparation Écran iPhone à domicile IDF"></section>
 <section class="chiffres"><p><b>Moins de 45 min</b>pour intervenir, 24h/24</p><p><b>15 à 20 min</b>de réparation sur place</p><p><b>Plus de 2 000</b>téléphones réparés</p><p><b>Une dizaine d’années</b>d’expérience</p><small>Délais habituels pour un écran, une batterie ou un connecteur de charge, confirmés avant le passage.</small></section>
-<section id="devis" class="devis"><div><h2>Votre devis express sur WhatsApp</h2><p>Trois réponses, et votre message est prêt. Vous l’envoyez depuis WhatsApp, avec une photo si vous voulez.</p></div>
+<section id="devis" class="devis"><div><h2>Demandez votre réparation</h2><p>Quatre réponses, et l’atelier vous rappelle avec le prix et l’heure de passage. Vous restez libre d’accepter ou non.</p></div>
 <form id="fd" novalidate><label>Votre appareil<input id="d-modele" list="d-liste" maxlength="60" autocomplete="off" placeholder="iPhone 13, MacBook Air…"></label><datalist id="d-liste">${ORDIS.slice(0,7).map(([n])=>`<option value="${n}">`).join('')}${models.map(m=>`<option value="${esc(full(m))}">`).join('')}</datalist>
 <label>La panne<select id="d-panne"><option value="">Choisir</option><optgroup label="Téléphone">${ISSUES.map(([n])=>`<option>${n}</option>`).join('')}</optgroup><optgroup label="Ordinateur">${PANNES_ORDI.map(([n])=>`<option>${n}</option>`).join('')}</optgroup></select></label>
-<label>Ville ou arrondissement<input id="d-ville" maxlength="60" autocomplete="address-level2" placeholder="Paris 11e, Créteil…"></label>
-<button class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#logo-wa"/></svg>Demander mon devis</button></form></section>
+<label>Où êtes-vous ?<select id="d-zone"><option value="">Choisir</option>${zones.map(z=>`<option>${z}</option>`).join('')}</select></label>
+<label>Votre téléphone<input id="d-tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="25" placeholder="06 12 34 56 78"></label>
+<button class="go" value="rappel">Être rappelé</button><button class="go wa-devis" value="wa"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#logo-wa"/></svg>Écrire sur WhatsApp</button><p class="legal" id="d-envoi" role="status">Votre numéro sert uniquement à traiter votre demande.</p></form></section>
 <section id="marques"><div class="line"><h2>Quel iPhone voulez-vous réparer ?</h2><button data-a="os" data-v="iphone">Tous les iPhone →</button></div>
 <div class="vitrine">${Object.keys(PHOTOS).map(n=>`<button data-a="direct" data-v="${models.findIndex(m=>m.name===n)}">${phone(n)}<b>${n}</b></button>`).join('')}</div>
 <div class="autres-marques"><p>Vous avez un autre téléphone ?</p>${['iPhone','Samsung','Xiaomi','Google','Oppo','Honor','Huawei'].map(b=>`<button data-a="brand" data-v="${b}">${b==='iPhone'?'Autre iPhone':b}</button>`).join('')}</div></section>
@@ -484,21 +486,34 @@ addEventListener('pagehide', save);
 document.addEventListener('input', e => { const i = e.target.id; if (i in S) S[i] = e.target.value; if(i==='q'||i==='filter')refresh(true); });
 
 document.addEventListener('keydown',e=>{if(e.target.id==='q'&&e.key==='Enter'){e.preventDefault();const n=rows().length;if(n===1)ACT.model('0');else if(!n)ACT.other();else{$('q').blur();document.querySelector('.model-card .tile')?.focus({preventScroll:true})}}});
+const telValide = v => { const t = v.trim(), n = t.replace(/[^+0-9]/g, ''); return /^[+0-9 .()-]{9,25}$/.test(t) && (/^0[1-9]\d{8}$/.test(n) || /^(\+|00)[1-9]\d{8,13}$/.test(n)); };
+/* Demande courte de l'accueil : quatre réponses, envoyées par le même relais que la réservation */
+async function rappeler(model, issue, zone, tel, b) {
+  if (b.disabled) return;
+  b.disabled = true; b.textContent = 'Envoi…';
+  try {
+    const r = await fetch(CONFIG.relais, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({model, issue, zone, city:'à préciser au téléphone', slot:'À rappeler tout de suite', name:'Demande rapide', address:'', tel, note:'', photos:[]}), signal:AbortSignal.timeout(30000)});
+    if (!(await r.json()).ok) throw new Error('refus du relais');
+    S = {...fresh(), os: PANNES_ORDI.some(x => x[0] === issue) && !ISSUES.some(x => x[0] === issue) ? 'ordi' : 'iphone', model, issues:[issue], zone, tel, asap:true};
+    forget(); go('sent');
+  } catch { b.disabled = false; b.textContent = 'Réessayer'; if ($('d-envoi')) $('d-envoi').textContent = 'L’envoi n’a pas pu être confirmé. Réessayez, ou appelez le 06 51 88 25 22.'; }
+}
 document.addEventListener('submit', e => {
   e.preventDefault();
   if (e.target.id === 'fd') {
-    const m = $('d-modele'), p = $('d-panne'), ville = $('d-ville').value.trim();
+    const m = $('d-modele'), p = $('d-panne'), z = $('d-zone'), tel = $('d-tel'), rappel = e.submitter?.value !== 'wa';
     document.querySelectorAll('#fd .faute').forEach(x => x.remove());
-    const vide = [[m, 'Indiquez votre appareil.'], [p, 'Choisissez la panne.']].filter(([c]) => { c.removeAttribute('aria-invalid'); return !c.value.trim(); });
+    [m, p, z, tel].forEach(c => c.removeAttribute('aria-invalid'));
+    const vide = [[m, 'Indiquez votre appareil.', m.value.trim()], [p, 'Choisissez la panne.', p.value], ...(rappel ? [[z, 'Choisissez votre département.', z.value], [tel, 'Vérifiez votre numéro : 10 chiffres, ou + et l’indicatif du pays.', telValide(tel.value)]] : [])].filter(x => !x[2]);
     vide.forEach(([c, t]) => { c.setAttribute('aria-invalid','true'); c.insertAdjacentHTML('afterend', `<span class="faute" role="alert">${t}</span>`); });
     if (vide.length) return vide[0][0].focus();
-    open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(`Bonjour, je voudrais un devis express.\nAppareil : ${m.value.trim()}\nPanne : ${p.value}${ville ? `\nVille : ${ville}` : ''}`)}`, '_blank', 'noopener');
+    if (rappel) return rappeler(m.value.trim(), p.value, z.value, tel.value.trim(), e.submitter || document.querySelector('#fd .go'));
+    open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(`Bonjour, je voudrais un devis express.\nAppareil : ${m.value.trim()}\nPanne : ${p.value}${z.value ? `\nSecteur : ${z.value}` : ''}`)}`, '_blank', 'noopener');
     return;
   }
   if (e.target.id === 'fo') { if (!S.other.trim()) return $('err').textContent = 'Indiquez votre modèle.'; S.model = S.other.trim(); if(S.os==='android'&&S.filter&&!norm(S.model).startsWith(norm(S.filter)))S.model=S.filter+' '+S.model; return go('issue'); }
   S.zone=$('zone').value;S.city=$('city').value;
-  const t = S.tel.trim(), n = t.replace(/[^+0-9]/g, '');
-  const telOk = /^[+0-9 .()-]{9,25}$/.test(t) && (/^0[1-9]\d{8}$/.test(n) || /^(\+|00)[1-9]\d{8,13}$/.test(n));
+  const telOk = telValide(S.tel);
   const bad = [['zone', S.zone, 'Choisissez votre département.'], ['city', S.city, 'Choisissez votre commune ou arrondissement.'], ['address', S.address.trim().length >= 5, 'Indiquez l’adresse du rendez-vous.'], ['name', S.name.trim(), 'Indiquez votre nom.'], ['tel', telOk, 'Vérifiez votre numéro : 10 chiffres, ou + et l’indicatif du pays.']].filter(x => !x[1]);
   document.querySelectorAll('#fi .faute').forEach(x => x.remove()); document.querySelectorAll('#fi [aria-invalid]').forEach(x => { x.removeAttribute('aria-invalid'); x.removeAttribute('aria-describedby'); });
   bad.forEach(([id,,msg]) => { $(id).setAttribute('aria-invalid','true'); $(id).setAttribute('aria-describedby','f-'+id); $(id).insertAdjacentHTML('afterend', `<span class="faute" id="f-${id}">${msg}</span>`); });
@@ -520,6 +535,9 @@ document.addEventListener('submit', e => {
   if (h?.step && h.step !== 'start') { try { const d = JSON.parse(sessionStorage.getItem('demande')); if (d) S = {...fresh(), ...d}; } catch {} S.step = ready(h.step) ? h.step : 'start'; } }
 history.replaceState({step:S.step, depth}, '');
 draw(); /* Menu : un lien vers une section de l'accueil ferme le panneau et y descend */ const menu = document.querySelector('.menu'); document.addEventListener('click', e => { const a = e.target.closest('.menu a'); if (a) { const v = a.getAttribute('href'); if (v === './' || v.startsWith('./#')) { e.preventDefault(); menu.open = false; if (v === './') scrollTo(0, 0); else ACT.jump(v.slice(3)); } } else if (menu.open && !e.target.closest('.panneau,summary')) menu.open = false; }); document.addEventListener('keydown', e => { if (e.key === 'Escape') menu.open = false; }); if (S.step === 'start' && location.hash.length > 1) $(location.hash.slice(1))?.scrollIntoView();
+/* Sur telephone, les listes du pied de page s'ouvrent au toucher */
+document.querySelectorAll('footer .col').forEach(c => { const b = c.querySelector('b'); if (!b) return; b.tabIndex = 0; b.setAttribute('role', 'button'); b.setAttribute('aria-expanded', 'false'); const f = () => b.setAttribute('aria-expanded', String(c.classList.toggle('ouvert'))); b.addEventListener('click', f); b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } }); });
+document.documentElement.classList.add('js');
 /* Sur telephone, le rond WhatsApp attend que les boutons Appeler et WhatsApp soient sortis de l'ecran */
 { const wa = document.querySelector('a.wa'), voir = () => { const c = document.querySelector('.contact')?.getBoundingClientRect(); wa.style.visibility = innerWidth <= 560 && c && c.height && c.top < innerHeight && c.bottom > 60 ? 'hidden' : ''; };
   addEventListener('scroll', voir, {passive:true}); addEventListener('resize', voir); new MutationObserver(voir).observe(document.getElementById('app'), {childList:true}); voir(); }
