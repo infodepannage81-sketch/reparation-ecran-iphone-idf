@@ -35,3 +35,6 @@ body:has(#app:not([data-step=start])) .rubriques,body:has(#app:not([data-step=st
 @media(max-width:560px){header .tel{font-size:0}header .tel:before{content:"Appeler";font-size:15px}header .marque{margin-right:auto}}
 @media(prefers-reduced-motion:reduce){.menu .panneau{animation:none}}
 @media(max-width:359px){header .menu>summary{padding:0 9px}header>div:first-child{gap:8px;padding-left:12px;padding-right:12px}header .tel{padding:8px 9px}header .marque{font-size:13px}}
+/* Urgence, sous le titre */
+#app .hero .urgence,.tete .urgence{display:table;margin:16px 0;padding:8px 14px;border:1px solid #ffa45c;border-radius:12px;background:#ff8a2a24;color:#fff;font-size:16px;font-weight:550;line-height:1.35;text-wrap:balance}
+.urgence b{color:#ffa45c;font-weight:750}
