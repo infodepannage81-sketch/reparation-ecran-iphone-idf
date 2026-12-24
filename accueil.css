@@ -67,7 +67,7 @@ summary{cursor:pointer;color:var(--ink);font-weight:600}
 .repairs svg,.asap svg{color:var(--orange-texte);stroke:currentColor}
 .asap{background:#fff3e8}
 .contact{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.hero .contact .appel{margin:0}.appel.verte{border-color:#0b7a3e;color:#0b7a3e}.appel.verte svg{fill:currentColor}
-.preuve{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:6px 0;color:var(--ink);font-size:15px;font-weight:600;text-decoration:none}.preuve span{color:#c96a00;letter-spacing:1px}.preuve:hover{text-decoration:underline}
+.preuve{display:inline-flex;text-align:left;align-items:center;gap:8px;margin-top:14px;padding:6px 0;color:var(--ink);font-size:15px;font-weight:600;text-decoration:none}.preuve span{color:#c96a00;letter-spacing:1px}.preuve:hover{text-decoration:underline}
 #app~.wa{transition:bottom .2s}#app:not([data-step=start])~.wa{bottom:104px;width:54px;padding:0;justify-content:center;font-size:0;gap:0}#app[data-step=info]~.wa,#app[data-step=done]~.wa{display:none}
 @media(max-width:380px){.contact .appel{width:100%;justify-content:center}}.bandeau{margin:0;padding:8px 16px;background:#0c1b38;color:#fff;text-align:center;font-size:14px;line-height:1.4}.bandeau b{color:#ffa45c}
 .wa{position:fixed;right:18px;bottom:18px;z-index:5;display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 20px 0 16px;border-radius:99px;background:#0b7a3e;color:#fff;font-weight:650;font-size:16px;text-decoration:none;box-shadow:0 8px 24px #0c1b3840}.wa:hover{background:#086432}.wa svg{width:26px;height:26px;fill:currentColor;flex:none}
