@@ -61,3 +61,14 @@ footer{background:#0b2f7a;color:#b4c2dd;border:0;padding-top:40px}footer a{color
 .prix-note{margin:10px 0 0;color:#cbd6ec;font-size:14px}
 /* Telephone : listes de liens sur deux colonnes */
 @media(max-width:560px){.liens{grid-template-columns:1fr 1fr;gap:8px}.liens a{display:flex;align-items:center;min-height:48px;padding:9px 12px;font-size:15px;line-height:1.3;overflow-wrap:anywhere}.tete .actions a{width:100%;justify-content:center}}
+
+/* Donner son avis */
+.form-avis{display:grid;gap:18px;max-width:560px;margin-top:40px}.form-avis label{display:grid;gap:7px;font-weight:600}
+.form-avis :is(input,select,textarea):not([type=radio]){width:100%;min-height:50px;padding:12px 14px;border:1px solid #b9c4d6;border-radius:12px;background:#fff;color:inherit;font:inherit;font-weight:500}.form-avis textarea{resize:vertical}
+.form-avis [aria-invalid=true]{border-color:#c4001d!important}.form-avis .faute{color:#c4001d;font-size:15px;font-weight:500}
+.form-avis button{justify-content:center;font:inherit;font-weight:650;cursor:pointer}.form-avis>p{margin:0;font-size:15px;color:#53627b}.form-avis fieldset{border:0;margin:0;padding:0}.form-avis legend{font-weight:600;padding:0;margin-bottom:4px}
+.etoiles-choix{display:flex;flex-direction:row-reverse;justify-content:flex-end}.etoiles-choix input{position:absolute;opacity:0}.etoiles-choix label{display:block;padding:0 5px;font-size:44px;line-height:1.1;color:#c3ccdb;cursor:pointer}
+.etoiles-choix :is(input:checked~label,label:hover,label:hover~label){color:#ff7a00}.etoiles-choix input:focus-visible+label{outline:3px solid #0b4fd0;border-radius:8px}
+.photos-avis{display:grid;gap:8px;justify-items:start}.photos-avis small{color:#53627b;font-size:14px}.photos-avis p{margin:0;font-size:15px;color:#53627b}.photos-avis p:empty,#a-vues:empty{display:none}
+.form-avis .ajout{position:relative;display:inline-flex;align-items:center;min-height:50px;padding:0 20px;border:2px solid #0b4fd0;border-radius:99px;color:#0b4fd0;cursor:pointer}.form-avis .ajout input{position:absolute;inset:0;min-height:0;opacity:0;cursor:pointer}.ajout:focus-within{outline:3px solid #0b4fd0;outline-offset:3px}
+#a-vues{display:flex;flex-wrap:wrap;gap:12px}#a-vues span{position:relative}#a-vues img{display:block;width:92px;height:92px;object-fit:cover;border-radius:14px}#a-vues button{position:absolute;top:-8px;right:-8px;width:32px;height:32px;border:0;border-radius:50%;background:#0b2f7a;color:#fff;font-size:20px;line-height:1}
