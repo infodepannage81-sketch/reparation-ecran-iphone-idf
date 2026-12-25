@@ -59,8 +59,12 @@ const bad=[[f.querySelector('.etoiles-choix'),n,'Choisissez une note.',$('n5')],
 bad.forEach(([c,,m])=>{c.setAttribute('aria-invalid','true');c.insertAdjacentHTML('afterend','<span class="faute" role="alert">'+m+'</span>')});
 if(bad.length)return(bad[0][3]||bad[0][0]).focus();
 b.disabled=true;b.textContent='Envoi…';
-try{const r=await fetch('https://script.google.com/macros/s/AKfycbw1VFGreeBEhYYZ1g2iAHfZQDUB86WB9ovcFWIKxEcRw7LkGPPY44lPGqEKP3HVCbErXw/exec',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({model:$('a-appareil').value.trim(),issue:'AVIS CLIENT : '+n.value+' sur 5',zone:$('a-zone').value,city:'',slot:'Avis à relire, pas une réparation',name:$('a-nom').value.trim(),address:'',tel:t,note:$('a-texte').value.trim(),photos}),signal:AbortSignal.timeout(photos.length?60000:30000)});if(!(await r.json()).ok)throw 0;
-f.innerHTML='<h2>Merci pour votre avis</h2><p role="status">Il est bien envoyé. Nous le relisons avant de le publier.</p>'}
-catch{b.disabled=false;b.textContent='Réessayer';msg.textContent='L’envoi n’a pas pu être confirmé. Réessayez dans un instant.'}});}
+const note=n.value+' sur 5',app=$('a-appareil').value.trim(),nom=$('a-nom').value.trim(),texte=$('a-texte').value.trim(),zone=$('a-zone').value;let raison='';
+const envoi=async d=>{const r=await fetch('https://script.google.com/macros/s/AKfycbw1VFGreeBEhYYZ1g2iAHfZQDUB86WB9ovcFWIKxEcRw7LkGPPY44lPGqEKP3HVCbErXw/exec',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d),signal:AbortSignal.timeout(d.photos.length?60000:30000)});const j=await r.json();if(!j.ok)raison=String(j.error||j.erreur||j.message||'refus du relais').slice(0,120);return j.ok};
+/* Second essai, au format exact des devis, seulement si le relais refuse le premier */
+const devis={model:('AVIS '+note+' - '+app).slice(0,60),issue:'Autre ou je ne sais pas',zone,city:'à préciser au téléphone',slot:'À rappeler tout de suite',name:'Demande rapide',address:'',tel:t,note:('AVIS CLIENT, '+nom+' : '+texte).slice(0,400),photos};
+try{let ok=await envoi({model:app,issue:'AVIS CLIENT : '+note,zone,city:'Avis à relire, pas une réparation',slot:'À rappeler tout de suite',name:nom,address:'',tel:t,note:texte,photos})||await envoi(devis),sans=false;if(!ok&&photos.length)ok=sans=await envoi({...devis,photos:[]});if(!ok)throw 0;
+f.innerHTML='<h2>Merci pour votre avis</h2><p role="status">Il est bien envoyé. Nous le relisons avant de le publier.'+(sans?' Les photos n’ont pas pu être envoyées : vous pouvez les transmettre sur WhatsApp.':'')+'</p>'}
+catch{b.disabled=false;b.textContent='Réessayer';msg.textContent='L’envoi n’a pas pu être confirmé. Réessayez dans un instant.'+(raison?' (Motif : '+raison+')':'')}});}
 </script>
 </body></html>
