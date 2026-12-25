@@ -345,6 +345,7 @@ const typeDevis=ordi=>{devisOrdi=ordi;document.querySelectorAll('#fd .choix butt
  $('d-titre').textContent=ordi?'Votre ordinateur':'Marque';$('d-l-modele').hidden=ordi;$('d-l-libre').hidden=!ordi;$('d-marque').innerHTML=ordi?'<option value="">Choisir</option>'+optsDevis(ORDIS.map(x=>x[0])):optsDevis(marquesDevis());if(!ordi)$('d-modele').innerHTML=modelesDevis('iPhone');$('d-panne').innerHTML='<option value="">Choisir</option>'+optsDevis((ordi?PANNES_ORDI:ISSUES).map(x=>x[0]))};
 document.addEventListener('click',e=>{const b=e.target.closest('#fd .choix button');if(b)typeDevis(b.dataset.t==='ordi')});
 document.addEventListener('change',e=>{if(e.target.id==='d-marque'&&!devisOrdi)$('d-modele').innerHTML=modelesDevis(e.target.value)});
+document.addEventListener('change',e=>{if(e.target.id!=='d-zone')return;const z=e.target.value,paris=z.startsWith('75');$('d-l-ville').hidden=!z;$('d-t-ville').textContent=paris?'Votre arrondissement':'Votre commune (facultatif)';$('d-ville').innerHTML='<option value="">Choisir</option>'+optsDevis(cities[z.slice(0,2)]||[])});
 const appareilDevis=()=>{const m=$('d-marque').value;if(devisOrdi)return m+($('d-libre').value.trim()?' - '+$('d-libre').value.trim():'');const v=$('d-modele').value;return v.startsWith('Autre ou')?m+' (modèle à préciser)':m==='iPhone'?v:full({name:v,brand:m})};
 function home(){return `
 <section class="hero"><div>
@@ -360,6 +361,7 @@ function home(){return `
 <label><span id="d-titre">Marque</span><select id="d-marque">${optsDevis(marquesDevis())}</select></label><label id="d-l-modele">Modèle<select id="d-modele">${modelesDevis('iPhone')}</select></label><label id="d-l-libre" hidden>Marque ou modèle (facultatif)<input id="d-libre" maxlength="60" autocomplete="off" placeholder="HP Pavilion, MacBook 2021…"></label>
 <label>La panne<select id="d-panne"><option value="">Choisir</option>${optsDevis(ISSUES.map(x=>x[0]))}</select></label>
 <label>Où êtes-vous ?<select id="d-zone"><option value="">Choisir</option>${zones.map(z=>`<option>${z}</option>`).join('')}</select></label>
+<label id="d-l-ville" class="large" hidden><span id="d-t-ville">Arrondissement</span><select id="d-ville"></select></label>
 <label class="large">Votre téléphone<input id="d-tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="25" placeholder="06 12 34 56 78"></label>
 <button class="go" value="rappel">Être rappelé</button><button class="go wa-devis" value="wa"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#logo-wa"/></svg>Écrire sur WhatsApp</button><p class="legal" id="d-envoi" role="status">Votre numéro sert uniquement à traiter votre demande.</p></form></section>
 <section id="marques"><div class="line"><h2>Quel iPhone voulez-vous réparer ?</h2><button data-a="os" data-v="iphone">Tous les iPhone →</button></div>
@@ -501,27 +503,27 @@ document.addEventListener('input', e => { const i = e.target.id; if (i in S) S[i
 document.addEventListener('keydown',e=>{if(e.target.id==='q'&&e.key==='Enter'){e.preventDefault();const n=rows().length;if(n===1)ACT.model('0');else if(!n)ACT.other();else{$('q').blur();document.querySelector('.model-card .tile')?.focus({preventScroll:true})}}});
 const telValide = v => { const t = v.trim(), n = t.replace(/[^+0-9]/g, ''); return /^[+0-9 .()-]{9,25}$/.test(t) && (/^0[1-9]\d{8}$/.test(n) || /^(\+|00)[1-9]\d{8,13}$/.test(n)); };
 /* Demande courte de l'accueil : quatre réponses, envoyées par le même relais que la réservation */
-async function rappeler(model, issue, zone, tel, b) {
+async function rappeler(model, issue, zone, city, tel, b) {
   if (b.disabled) return;
   b.disabled = true; b.textContent = 'Envoi…';
   try {
-    const r = await fetch(CONFIG.relais, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({model, issue, zone, city:'à préciser au téléphone', slot:'À rappeler tout de suite', name:'Demande rapide', address:'', tel, note:'', photos:[]}), signal:AbortSignal.timeout(30000)});
+    const r = await fetch(CONFIG.relais, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({model, issue, zone, city: city || 'à préciser au téléphone', slot:'À rappeler tout de suite', name:'Demande rapide', address:'', tel, note:'', photos:[]}), signal:AbortSignal.timeout(30000)});
     if (!(await r.json()).ok) throw new Error('refus du relais');
-    S = {...fresh(), os: devisOrdi ? 'ordi' : 'iphone', model, issues:[issue], zone, tel, asap:true};
+    S = {...fresh(), os: devisOrdi ? 'ordi' : 'iphone', model, issues:[issue], zone, city, tel, asap:true};
     forget(); go('sent');
   } catch { b.disabled = false; b.textContent = 'Réessayer'; if ($('d-envoi')) $('d-envoi').textContent = 'L’envoi n’a pas pu être confirmé. Réessayez, ou appelez le 06 51 88 25 22.'; }
 }
 document.addEventListener('submit', e => {
   e.preventDefault();
   if (e.target.id === 'fd') {
-    const m = devisOrdi ? $('d-marque') : $('d-modele'), p = $('d-panne'), z = $('d-zone'), tel = $('d-tel'), rappel = e.submitter?.value !== 'wa';
+    const m = devisOrdi ? $('d-marque') : $('d-modele'), p = $('d-panne'), z = $('d-zone'), v = $('d-ville'), tel = $('d-tel'), rappel = e.submitter?.value !== 'wa';
     document.querySelectorAll('#fd .faute').forEach(x => x.remove());
-    [m, p, z, tel].forEach(c => c.removeAttribute('aria-invalid'));
-    const vide = [[m, 'Choisissez votre appareil.', m.value], [p, 'Choisissez la panne.', p.value], ...(rappel ? [[z, 'Choisissez votre département.', z.value], [tel, 'Vérifiez votre numéro : 10 chiffres, ou + et l’indicatif du pays.', telValide(tel.value)]] : [])].filter(x => !x[2]);
+    [m, p, z, v, tel].forEach(c => c.removeAttribute('aria-invalid'));
+    const vide = [[m, 'Choisissez votre appareil.', m.value], [p, 'Choisissez la panne.', p.value], ...(rappel ? [[z, 'Choisissez votre département.', z.value], [v, 'Choisissez votre arrondissement.', !z.value.startsWith('75') || v.value], [tel, 'Vérifiez votre numéro : 10 chiffres, ou + et l’indicatif du pays.', telValide(tel.value)]] : [])].filter(x => !x[2]);
     vide.forEach(([c, t]) => { c.setAttribute('aria-invalid','true'); c.insertAdjacentHTML('afterend', `<span class="faute" role="alert">${t}</span>`); });
     if (vide.length) return vide[0][0].focus();
-    if (rappel) return rappeler(appareilDevis(), p.value, z.value, tel.value.trim(), e.submitter || document.querySelector('#fd .go'));
-    open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(`Bonjour, je voudrais un devis express.\nAppareil : ${appareilDevis()}\nPanne : ${p.value}${z.value ? `\nSecteur : ${z.value}` : ''}`)}`, '_blank', 'noopener');
+    if (rappel) return rappeler(appareilDevis(), p.value, z.value, v.value, tel.value.trim(), e.submitter || document.querySelector('#fd .go'));
+    open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(`Bonjour, je voudrais un devis express.\nAppareil : ${appareilDevis()}\nPanne : ${p.value}${z.value ? `\nSecteur : ${v.value || z.value}` : ''}`)}`, '_blank', 'noopener');
     return;
   }
   if (e.target.id === 'fo') { if (!S.other.trim()) return $('err').textContent = 'Indiquez votre modèle.'; S.model = S.other.trim(); if(S.os==='android'&&S.filter&&!norm(S.model).startsWith(norm(S.filter)))S.model=S.filter+' '+S.model; return go('issue'); }
