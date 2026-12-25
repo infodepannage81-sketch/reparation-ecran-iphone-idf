@@ -36,8 +36,8 @@ body:has(#app:not([data-step=start])) .rubriques,body:has(#app:not([data-step=st
 @media(prefers-reduced-motion:reduce){.menu .panneau{animation:none}}
 @media(max-width:359px){header .menu>summary{padding:0 9px}header>div:first-child{gap:8px;padding-left:12px;padding-right:12px}header .tel{padding:8px 9px}header .marque{font-size:13px}}
 /* Urgence, sous le titre */
-#app .hero .urgence,.tete .urgence{display:table;margin:16px 0;padding:8px 14px;border:1px solid #ffa45c;border-radius:12px;background:#ff8a2a24;color:#fff;font-size:16px;font-weight:550;line-height:1.35;text-wrap:balance}
-.urgence b{color:#ffa45c;font-weight:750}
+#app .hero .urgence,.tete .urgence{display:table;margin:16px 0;padding:8px 14px;border:1px solid #ff9a3d;border-radius:12px;background:#ff7a0024;color:#fff;font-size:16px;font-weight:550;line-height:1.35;text-wrap:balance}
+.urgence b{color:#ff9a3d;font-weight:750}
 /* Boutons facon bulles de SMS iPhone : arrondi, reflet, pointe, rebond au toucher */
 body :is(.cta,.go,.plein,.vide,.res,.tel,.carte button,.appel,.ghost,.opt,.hour,.day,.family,.repairs button,.zonegrid button,.autres-marques button,.rubriques a,.rubriques button,.points button,.finder>button,a.wa){transition:transform .34s cubic-bezier(.3,1.35,.5,1),box-shadow .2s,background-color .2s;-webkit-tap-highlight-color:transparent}
 body :is(.cta,.go,.plein,.vide,.res,.tel,.carte button,.appel,.ghost,.opt,.hour,.day,.family,.repairs button,.zonegrid button,.autres-marques button,.rubriques a,.rubriques button,.points button,.finder>button,a.wa):active:not(:disabled){transform:scale(.96);transition:transform .1s ease-out}
@@ -47,3 +47,22 @@ body :is(.repairs button,.zonegrid button,.opt,.rubriques a,.rubriques button){b
 body :is(.hour,.tel,.reserver a){border-radius:20px}
 body .finder>button{border-radius:50%;width:46px;height:46px}
 @media(prefers-reduced-motion:reduce){body :is(.cta,.go,.plein,.vide,.res,.tel,.carte button,.appel,.ghost,.opt,.hour,.day,.family,.repairs button,.zonegrid button,.autres-marques button,.rubriques a,.rubriques button,.points button,.finder>button,a.wa){transition:none}body :is(.cta,.go,.plein,.vide,.res,.tel,.carte button,.appel,.ghost,.opt,.hour,.day,.family,.repairs button,.zonegrid button,.autres-marques button,.rubriques a,.rubriques button,.points button,.finder>button,a.wa):active:not(:disabled){transform:none;opacity:.75}}
+
+/* Defilement et passage d'une page a l'autre en douceur */
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}@view-transition{navigation:auto}}
+/* Telephone : rubriques sur une seule ligne a faire glisser */
+@media(max-width:720px){.rubriques{display:flex;justify-content:flex-start;gap:8px;padding:8px 12px;overflow-x:auto;scrollbar-width:none}.rubriques::-webkit-scrollbar{display:none}.rubriques li{flex:none}.rubriques a,.rubriques button{width:auto;padding:0 15px;font-size:15px}}
+/* Telephone : appeler, ecrire ou demander un devis depuis n'importe ou */
+.barre{display:none}
+@media(max-width:720px){
+.barre{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #dfe6f1;box-shadow:0 -8px 24px #0c1b381a}
+.barre a{display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;border-radius:16px;background:#0c1b38;color:#fff;font:700 15px/1 Inter,"Segoe UI",-apple-system,sans-serif;text-decoration:none}
+.barre a:nth-child(2){background:#25d366;color:#0c1b38}.barre a:nth-child(3){background:#ff7a00;color:#0c1b38}
+.barre svg{width:19px;height:19px;flex:none;fill:currentColor}
+.barre~a.wa,a.wa:has(~.barre){display:none!important}
+body:has(.barre) footer{padding-bottom:110px}
+body:has(#app:not([data-step=start])) .barre,body:has(.menu[open]) .barre{display:none}
+}
+@media(max-width:359px){.barre svg{display:none}}
+/* Ordinateur : rond WhatsApp compact, qui ne couvre plus les boutons */
+@media(min-width:721px){a.wa{width:60px;height:60px;min-height:0;padding:0;justify-content:center;gap:0;font-size:0}a.wa svg{width:31px;height:31px}}

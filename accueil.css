@@ -57,20 +57,20 @@ summary{cursor:pointer;color:var(--ink);font-weight:600}
 #shop{text-align:left;line-height:1.15;max-width:212px}#shop:before{flex:none}
 @media(max-width:1020px){nav{display:none}}@media(max-width:720px){header .cta{font-size:12px;max-width:110px;line-height:1.2}#shop{max-width:180px}#app[data-step=start]{padding:22px 16px 40px}.hero img{object-fit:contain;aspect-ratio:1.5}.hero h1{font-size:clamp(34px,9vw,48px)}}
 /* Orange, WhatsApp, avis */
-:root{--orange:#ff8a2a;--orange-texte:#b8430a}
+:root{--orange:#ff7a00;--orange-texte:#b8430a}
 .cta,#app .go:not(:disabled),dialog .go{background:var(--orange);color:#0c1b38!important}
-.cta:hover,#app .go:not(:disabled):hover{background:#ff9d4d}
+.cta:hover,#app .go:not(:disabled):hover{background:#ff9226}
 .finder>button{background:var(--orange);color:#0c1b38}
 .hero em{background:linear-gradient(var(--orange),var(--orange)) 0 96%/100% .09em no-repeat}
 .tag{color:var(--orange-texte)}.tag:before{background:var(--orange);box-shadow:0 0 0 5px #fff0e3}
 #bar{background:var(--orange)}
 .repairs svg,.asap svg{color:var(--orange-texte);stroke:currentColor}
 .asap{background:#fff3e8}
-.contact{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.hero .contact .appel{margin:0}.appel.verte{border-color:#0b7a3e;color:#0b7a3e}.appel.verte svg{fill:currentColor}
+.contact{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.hero .contact .appel{margin:0}.appel.verte{background:#25d366;border-color:#25d366;color:#0c1b38}.appel.verte svg{fill:currentColor}
 .preuve{display:inline-flex;text-align:left;align-items:center;gap:8px;margin-top:14px;padding:6px 0;color:var(--ink);font-size:15px;font-weight:600;text-decoration:none}.preuve span{color:#c96a00;letter-spacing:1px}.preuve:hover{text-decoration:underline}
 #app~.wa{transition:bottom .2s}#app:not([data-step=start])~.wa{bottom:104px;width:54px;padding:0;justify-content:center;font-size:0;gap:0}#app[data-step=info]~.wa,#app[data-step=done]~.wa{display:none}
-@media(max-width:380px){.contact .appel{width:100%;justify-content:center}}.bandeau{margin:0;padding:8px 16px;background:#0c1b38;color:#fff;text-align:center;font-size:14px;line-height:1.4}.bandeau b{color:#ffa45c}
-.wa{position:fixed;right:18px;bottom:18px;z-index:5;display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 20px 0 16px;border-radius:99px;background:#0b7a3e;color:#fff;font-weight:650;font-size:16px;text-decoration:none;box-shadow:0 8px 24px #0c1b3840}.wa:hover{background:#086432}.wa svg{width:26px;height:26px;fill:currentColor;flex:none}
+@media(max-width:380px){.contact .appel{width:100%;justify-content:center}}.bandeau{margin:0;padding:8px 16px;background:#0c1b38;color:#fff;text-align:center;font-size:14px;line-height:1.4}.bandeau b{color:#ff9a3d}
+.wa{position:fixed;right:18px;bottom:18px;z-index:5;display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 20px 0 16px;border-radius:99px;background:#25d366;color:#0c1b38;font-weight:650;font-size:16px;text-decoration:none;box-shadow:0 8px 24px #0c1b3840}.wa:hover{background:#3be07a}.wa svg{width:26px;height:26px;fill:currentColor;flex:none}
 /* Devis express, lieux */
 .chiffres small{grid-column:1/-1;color:var(--mute);font-size:13px}
 .devis{display:grid;grid-template-columns:1fr 1.7fr;gap:34px;align-items:center;background:#fff3e8;border:2px solid #ffc894;border-radius:28px;padding:32px 34px}.devis p{color:#4c4a52;margin:10px 0 0}
@@ -108,11 +108,11 @@ header:has(~#app[data-step=start]) #back{display:none!important}
 #etapes,#zones{padding:60px 0}
 .hero{padding:60px 0 116px;color:#fff}.hero{border-image:conic-gradient(#0c1b38 0 0) fill 0//0 100vmax}
 #app[data-step=start] .hero h1{letter-spacing:-.045em;margin:0 0 18px;color:#fff}.hero em{color:#fff}
-.hero p{color:#cbd6ec;font-size:18px}
+.hero p{color:#cbd6ec;font-size:18px}.hero p:not(.urgence) b{color:#fff}
 .hero img{box-shadow:0 24px 60px #0006}
 .finder{background:#fff;color:var(--ink);border-color:#fff;box-shadow:0 10px 30px #0003}.finder:focus-within{border-color:var(--orange)}
 .hero .appel{background:#fff;border-color:#fff;color:var(--ink)}.hero .appel:hover{background:#e6edfa}
-.hero .appel.verte{background:#0b7a3e;border-color:#0b7a3e;color:#fff}.hero .appel.verte:hover{background:#086432}
+.hero .appel.verte{background:#25d366;border-color:#25d366;color:#0c1b38}.hero .appel.verte:hover{background:#3be07a}
 .preuve{color:#fff}.preuve span{color:#ffb066}
 .hero :focus-visible{outline-color:#ffb067}
 #app .chiffres{position:relative;z-index:1;margin-top:-60px;gap:0;background:#fff;border:1px solid var(--trait);border-radius:20px;box-shadow:0 18px 44px #0c1b381c}
@@ -130,7 +130,7 @@ header:has(~#app[data-step=start]) #back{display:none!important}
 #zones p{margin:12px 0 20px}#zones p:last-child{margin:20px 0 0}
 summary{display:flex;justify-content:space-between;align-items:center;gap:16px;list-style:none;font-size:18px}summary::-webkit-details-marker{display:none}
 summary:after{content:"+";flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:#fff0e3;color:var(--orange-texte);font-size:22px;line-height:1}details[open] summary:after{content:"\2212"}details[open] summary{margin-bottom:8px}
-@media(min-width:941px){#aide{display:grid;grid-template-columns:1fr 2fr;column-gap:56px;align-items:start}#aide>*{grid-column:2}#aide>h2{grid-column:1;grid-row:1/span 7}#aide details:first-of-type{padding-top:4px}}
+@media(min-width:941px){#aide{display:grid;grid-template-columns:1fr 2fr;column-gap:56px;align-items:start}#aide>*{grid-column:2}#aide>h2{grid-column:1;grid-row:1/span 8}#aide details:first-of-type{padding-top:4px}}
 .infos{padding-top:44px;padding-bottom:84px}.infos-grille div{background:#fff;border:1px solid var(--trait)}
 body footer{background:var(--nuit);color:#b4c2dd;padding:56px 20px 110px}
 footer .secteurs{max-width:1180px;display:grid;grid-template-columns:1.5fr 1fr .8fr 1.2fr 1.2fr;gap:26px 30px;text-align:left;margin-bottom:36px;padding-bottom:36px;border-bottom:1px solid #ffffff26}
@@ -156,8 +156,8 @@ body header{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
 .hero .ou{margin:14px 0 0;font-size:15px}
 .hero .ou+.finder{margin-top:10px}
 #devis{scroll-margin-top:90px}
-.devis .wa-devis,#app .devis .wa-devis:not(:disabled){background:#0b7a3b;color:#fff!important}
-#app .devis .wa-devis:not(:disabled):hover{background:#096631}
+.devis .wa-devis,#app .devis .wa-devis:not(:disabled){background:#25d366;color:#0c1b38!important}
+#app .devis .wa-devis:not(:disabled):hover{background:#3be07a}
 .devis .legal{grid-column:1/-1;margin:0;font-size:14px}
 /* Téléphone : page plus courte */
 @media(max-width:560px){
@@ -171,3 +171,20 @@ body header{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
 .js footer .col a{display:block}
 .js footer .col:not(.ouvert) a{display:none}
 }
+
+/* Tarifs */
+.tarifs-grille{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.tarif{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:26px;border:1px solid var(--trait);border-radius:24px;background:#fff;box-shadow:0 10px 30px #0c1b380f}
+.tarif h3{margin:0;font-size:19px;letter-spacing:-.02em}
+.tarif .prix{margin:6px 0 2px;color:var(--mute);font-size:16px}.tarif .prix b{display:block;color:var(--ink);font-size:46px;font-weight:800;line-height:1.1;letter-spacing:-.045em}
+.tarif>p:not(.prix){margin:0 0 18px;color:#52617a;font-size:16px;line-height:1.5}
+.tarif .cta{margin-top:auto}
+.tarif.phare{background:#fff5ec;border:2px solid var(--orange)}
+.tarif-note{margin:16px 0 0;color:var(--mute);font-size:15px}
+.repairs small{display:block;margin-top:2px;color:var(--orange-texte);font-size:14px;font-weight:650}
+/* Rythme de la page */
+@media(min-width:941px){#app section+section{margin-top:72px}.tarif-note{max-width:none}}
+#app[data-step=start]{padding-bottom:20px}
+.split .cta{justify-self:start}
+@media(max-width:940px){.tarifs-grille{grid-template-columns:1fr 1fr;gap:10px}.tarif:last-child{grid-column:1/-1}}
+@media(max-width:720px){.tarif{padding:18px 16px;border-radius:20px}.tarif h3{font-size:17px}.tarif .prix{font-size:14px}.tarif .prix b{font-size:38px}.tarif>p:not(.prix){font-size:14px;margin-bottom:14px}.tarif .cta{width:100%;max-width:none;font-size:15px;min-height:48px}#app section+section{margin-top:48px}}
