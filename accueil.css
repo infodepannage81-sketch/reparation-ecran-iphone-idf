@@ -199,3 +199,8 @@ body header{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
 /* Volet d'informations */
 .infos details{border:1px solid var(--trait);border-radius:20px;padding:20px 24px;background:#fff}.infos summary h2{margin:0;font-size:22px}.infos details[open] summary{margin-bottom:16px}
 @media(max-width:720px){.infos details{padding:16px}.infos summary h2{font-size:18px}}
+
+/* Tous les modeles d'iPhone */
+.tous-modeles{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.tous-modeles p{width:100%;margin:0 0 2px;font-weight:600}
+.tous-modeles button{min-height:44px;padding:0 15px;border:1px solid #cfd8e6;border-radius:99px;background:#fff;font-weight:600;font-size:15px}.tous-modeles button:hover{border-color:var(--orange);background:#fff5ec}
+@media(max-width:560px){.tous-modeles{gap:7px}.tous-modeles button{padding:0 12px;font-size:14px}}
