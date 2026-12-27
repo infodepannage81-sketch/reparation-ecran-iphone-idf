@@ -211,3 +211,4 @@ body header{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
 .vitrine>button,.vitrine>button:hover{background:#f4f5fa}
 .vitrine-titre{margin-top:44px}
 @media(max-width:560px){.vitrine{gap:10px}.vitrine>button{flex-basis:42%}}
+.vers-ateliers{display:flex;flex-direction:column;width:fit-content;margin:12px 0 0;padding:11px 20px;border:3px solid var(--orange);border-radius:14px;background:#fff3e8;color:#0b2f7a;font-weight:700;font-size:17px;line-height:1.3;text-decoration:none}.vers-ateliers small{font-size:14px;font-weight:600}.vers-ateliers:hover,.vers-ateliers:focus-visible{background:var(--orange)}
