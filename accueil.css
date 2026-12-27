@@ -205,3 +205,9 @@ body header{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
 .tous-modeles button{min-height:44px;padding:0 15px;border:1px solid #cfd8e6;border-radius:99px;background:#fff;font-weight:600;font-size:15px}.tous-modeles button:hover{border-color:var(--orange);background:#fff5ec}
 @media(max-width:560px){.tous-modeles{gap:7px}.tous-modeles button{padding:0 12px;font-size:14px}}
 .avis .plus-avis a{margin:4px}
+/* Vitrines des modeles : une rangee a faire defiler */
+.vitrine{display:flex!important;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;gap:14px;padding:6px 2px 14px;scrollbar-width:thin}
+.vitrine>button{flex:0 0 200px;scroll-snap-align:start}
+.vitrine>button,.vitrine>button:hover{background:#f4f5fa}
+.vitrine-titre{margin-top:44px}
+@media(max-width:560px){.vitrine{gap:10px}.vitrine>button{flex-basis:42%}}
