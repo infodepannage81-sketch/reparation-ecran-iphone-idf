@@ -164,14 +164,17 @@
 
 ## Conseils et actualités
 
-- [Téléphone volé ou perdu : que faire tout de suite ?](https://reparation-ecran-iphone-a-domicile-idf.fr/blog-telephone-vole-ou-perdu.html)
-- [Faux SMS de colis, d’amende ou de banque : comment réagir ?](https://reparation-ecran-iphone-a-domicile-idf.fr/blog-sms-colis-arnaque.html)
-- [Bonus réparation : 25 € pour un écran de téléphone, comment ça marche ?](https://reparation-ecran-iphone-a-domicile-idf.fr/blog-bonus-reparation-telephone.html)
-- [Acheter un téléphone d’occasion : les vérifications avant de payer](https://reparation-ecran-iphone-a-domicile-idf.fr/blog-acheter-telephone-occasion.html)
-- [Nouveau téléphone : comment transférer ses photos et ses contacts ?](https://reparation-ecran-iphone-a-domicile-idf.fr/blog-changer-telephone-transferer-donnees.html)
 - [Stockage plein sur iPhone ou Samsung : comment faire de la place ?](https://reparation-ecran-iphone-a-domicile-idf.fr/blog-stockage-telephone-plein.html)
 - [Plus de réseau ou de Wi-Fi sur votre téléphone : les tests à faire](https://reparation-ecran-iphone-a-domicile-idf.fr/blog-pas-de-reseau-wifi-telephone.html)
-- [Code de téléphone oublié : ce qui est possible et ce qui ne l’est pas](https://reparation-ecran-iphone-a-domicile-idf.fr/blog-code-telephone-oublie.html)
 - [Batterie de Samsung qui se vide vite : causes et solutions](https://reparation-ecran-iphone-a-domicile-idf.fr/blog-samsung-batterie-se-vide-vite.html)
 - [Appareil photo flou ou noir : réglage, saleté ou panne ?](https://reparation-ecran-iphone-a-domicile-idf.fr/blog-camera-telephone-floue.html)
 - [Actualités Samsung Galaxy](https://reparation-ecran-iphone-a-domicile-idf.fr/actualites-samsung.html)
+- [Comment fonctionne un écran d’iPhone ? Voyage à travers ses couches](https://reparation-ecran-iphone-a-domicile-idf.fr/blog-comment-fonctionne-ecran-iphone.html)
+- [L’histoire de l’écran de l’iPhone, de 2007 au pliable](https://reparation-ecran-iphone-a-domicile-idf.fr/blog-histoire-ecran-iphone.html)
+- [Pourquoi un écran d’iPhone casse-t-il ? La science derrière la fissure](https://reparation-ecran-iphone-a-domicile-idf.fr/blog-pourquoi-ecran-iphone-casse.html)
+- [OLED souple, OLED rigide ou LCD : que vaut vraiment un écran de remplacement ?](https://reparation-ecran-iphone-a-domicile-idf.fr/blog-ecran-oled-souple-rigide-lcd.html)
+- [True Tone, Face ID, capteurs : ce qui peut changer après un nouvel écran](https://reparation-ecran-iphone-a-domicile-idf.fr/blog-true-tone-face-id-changement-ecran.html)
+- [Bug ou vraie panne d’écran ? Cinq tests pour le savoir avant de payer](https://reparation-ecran-iphone-a-domicile-idf.fr/blog-bug-ou-panne-ecran-iphone.html)
+- [Bugs d’iOS 27 : ce qui est confirmé, ce qui est une rumeur, quoi faire](https://reparation-ecran-iphone-a-domicile-idf.fr/blog-bugs-ios-27-iphone.html)
+- [Écran OLED marqué : comprendre l’image fantôme et l’éviter](https://reparation-ecran-iphone-a-domicile-idf.fr/blog-ecran-oled-marque-burn-in.html)
+- [Dans les coulisses d’un changement d’écran d’iPhone, étape par étape](https://reparation-ecran-iphone-a-domicile-idf.fr/blog-coulisses-remplacement-ecran-iphone.html)
