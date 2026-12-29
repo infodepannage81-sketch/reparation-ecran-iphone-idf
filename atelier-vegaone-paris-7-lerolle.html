@@ -51,8 +51,7 @@
 {const f=document.getElementById('rendez-vous'),d=new Date();f.jour.min=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
 f.addEventListener('submit',e=>{e.preventDefault();const t='Bonjour, je voudrais un rendez-vous à l’atelier.\nAtelier : '+f.dataset.lieu+'\nAppareil : '+f.appareil.value.trim()+'\nPanne : '+f.panne.value+'\nSouhaité : le '+f.jour.value.split('-').reverse().join('/')+' à '+f.heure.value;location.href='https://wa.me/33651882522?text='+encodeURIComponent(t);});}
 </script>
-<h2>Questions avant de venir</h2>
-<h3>Peut-on vraiment venir la nuit ?</h3><p>Oui, si l’heure a été confirmée par téléphone ou par message. La nuit comme le jour, l’atelier n’ouvre que pour un rendez-vous.</p><h3>Mes photos sont-elles en sécurité ?</h3><p>Un écran ou une batterie se change sans toucher aux données. Faites quand même une sauvegarde avant, tant que l’écran répond.</p><h3>Puis-je envoyer quelqu’un à ma place ?</h3><p>Oui. Donnez son nom et son numéro au moment du rendez-vous, et prévoyez comment déverrouiller le téléphone pour les essais.</p><h3>Comment annuler ?</h3><p>Un message ou un appel suffit. Prévenez dès que possible, le créneau sert à quelqu’un d’autre.</p>
+<h2>Questions avant de venir</h2><p>Horaires, préparation, Samsung, ordinateur, annulation : <a href="ateliers-du-groupe.html#questions">les réponses aux questions courantes</a>.</p>
 <h2>Les autres ateliers à côté</h2>
 <p>Pas de créneau à la bonne heure ? Demandez dans la même conversation si l’un de ces ateliers est libre.</p>
 <ul><li><a href="atelier-ml-tech-paris-6-vaugirard.html">Paris 6e, 45 rue de Vaugirard</a> : 2,6 km, 9 minutes en voiture hors bouchons</li><li><a href="atelier-vegaone-paris-15-cambronne.html">Paris 15e, 100 rue Cambronne</a> : 3,0 km, 11 minutes en voiture hors bouchons</li><li><a href="atelier-iphone-reparation-paris-9-clichy.html">Paris 9e, 24 rue de Clichy</a> : 3,6 km, 13 minutes en voiture hors bouchons</li></ul>

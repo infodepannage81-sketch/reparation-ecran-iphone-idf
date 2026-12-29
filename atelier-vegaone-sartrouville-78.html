@@ -51,8 +51,7 @@
 {const f=document.getElementById('rendez-vous'),d=new Date();f.jour.min=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
 f.addEventListener('submit',e=>{e.preventDefault();const t='Bonjour, je voudrais un rendez-vous à l’atelier.\nAtelier : '+f.dataset.lieu+'\nAppareil : '+f.appareil.value.trim()+'\nPanne : '+f.panne.value+'\nSouhaité : le '+f.jour.value.split('-').reverse().join('/')+' à '+f.heure.value;location.href='https://wa.me/33651882522?text='+encodeURIComponent(t);});}
 </script>
-<h2>Questions avant de venir</h2>
-<h3>Quels sont les horaires ?</h3><p>Ils se fixent au téléphone, avec vous. Donnez deux créneaux qui vous arrangent, la réponse est plus rapide.</p><h3>Et si la réparation n’est pas possible ?</h3><p>On vous le dit après le contrôle, sans changer de pièce pour rien. Vous décidez alors si vous voulez un autre devis.</p><h3>Vendez-vous des coques ou des chargeurs ?</h3><p>Non. L’atelier fait de la réparation, pas de la vente d’accessoires.</p><h3>Puis-je venir pour un ordinateur ?</h3><p>Oui, sur rendez-vous. Donnez la marque, le modèle et ce qui se passe à l’allumage. Le prix est donné sur devis.</p>
+<h2>Questions avant de venir</h2><p>Horaires, préparation, Samsung, ordinateur, annulation : <a href="ateliers-du-groupe.html#questions">les réponses aux questions courantes</a>.</p>
 <h2>Les autres ateliers à côté</h2>
 <p>Pas de créneau à la bonne heure ? Demandez dans la même conversation si l’un de ces ateliers est libre.</p>
 <ul><li><a href="atelier-vegaone-le-pecq-78.html">Le Pecq, 23 rue Victor Hugo</a> : 8,3 km, 26 minutes en voiture hors bouchons</li><li><a href="atelier-ml-tech-puteaux-92.html">Puteaux, 10 rue de Brazza</a> : 12 km, 27 minutes en voiture hors bouchons</li><li><a href="atelier-vegaone-levallois-perret-92.html">Levallois-Perret, 12 rue du Parc</a> : 16 km, 36 minutes en voiture hors bouchons</li></ul>

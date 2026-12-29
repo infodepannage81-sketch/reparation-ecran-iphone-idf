@@ -51,8 +51,7 @@
 {const f=document.getElementById('rendez-vous'),d=new Date();f.jour.min=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
 f.addEventListener('submit',e=>{e.preventDefault();const t='Bonjour, je voudrais un rendez-vous à l’atelier.\nAtelier : '+f.dataset.lieu+'\nAppareil : '+f.appareil.value.trim()+'\nPanne : '+f.panne.value+'\nSouhaité : le '+f.jour.value.split('-').reverse().join('/')+' à '+f.heure.value;location.href='https://wa.me/33651882522?text='+encodeURIComponent(t);});}
 </script>
-<h2>Questions avant de venir</h2>
-<h3>Quels sont les horaires ?</h3><p>Ils se fixent au téléphone, avec vous. Donnez deux créneaux qui vous arrangent, la réponse est plus rapide.</p><h3>Puis-je envoyer quelqu’un à ma place ?</h3><p>Oui. Donnez son nom et son numéro au moment du rendez-vous, et prévoyez comment déverrouiller le téléphone pour les essais.</p><h3>Comment annuler ?</h3><p>Un message ou un appel suffit. Prévenez dès que possible, le créneau sert à quelqu’un d’autre.</p><h3>Puis-je faire réparer deux téléphones ?</h3><p>Oui, donnez les deux modèles dès la demande. Les pièces sont préparées ensemble et vous ne venez qu’une fois.</p>
+<h2>Questions avant de venir</h2><p>Horaires, préparation, Samsung, ordinateur, annulation : <a href="ateliers-du-groupe.html#questions">les réponses aux questions courantes</a>.</p>
 <h2>Les autres ateliers à côté</h2>
 <p>Pas de créneau à la bonne heure ? Demandez dans la même conversation si l’un de ces ateliers est libre.</p>
 <ul><li><a href="atelier-vegaone-bobigny-93.html">Bobigny, 8 avenue Karl Marx</a> : 6,8 km, 19 minutes en voiture hors bouchons</li><li><a href="atelier-inter-phone-paris-20-belleville.html">Paris 20e, 184 rue de Belleville</a> : 14 km, 24 minutes en voiture hors bouchons</li><li><a href="atelier-vegaone-paris-20-telegraphe.html">Paris 20e, 36 rue du Télégraphe</a> : 14 km, 25 minutes en voiture hors bouchons</li></ul>

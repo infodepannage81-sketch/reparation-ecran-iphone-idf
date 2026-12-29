@@ -51,8 +51,7 @@
 {const f=document.getElementById('rendez-vous'),d=new Date();f.jour.min=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
 f.addEventListener('submit',e=>{e.preventDefault();const t='Bonjour, je voudrais un rendez-vous à l’atelier.\nAtelier : '+f.dataset.lieu+'\nAppareil : '+f.appareil.value.trim()+'\nPanne : '+f.panne.value+'\nSouhaité : le '+f.jour.value.split('-').reverse().join('/')+' à '+f.heure.value;location.href='https://wa.me/33651882522?text='+encodeURIComponent(t);});}
 </script>
-<h2>Questions avant de venir</h2>
-<h3>Peut-on vraiment venir la nuit ?</h3><p>Oui, si l’heure a été confirmée par téléphone ou par message. La nuit comme le jour, l’atelier n’ouvre que pour un rendez-vous.</p><h3>Vendez-vous des coques ou des chargeurs ?</h3><p>Non. L’atelier fait de la réparation, pas de la vente d’accessoires.</p><h3>Puis-je venir pour un ordinateur ?</h3><p>Oui, sur rendez-vous. Donnez la marque, le modèle et ce qui se passe à l’allumage. Le prix est donné sur devis.</p><h3>Réparez-vous les Samsung ici ?</h3><p>Oui. La pièce dépend de la référence exacte, visible dans Paramètres, À propos du téléphone. Envoyez-la avant de venir.</p>
+<h2>Questions avant de venir</h2><p>Horaires, préparation, Samsung, ordinateur, annulation : <a href="ateliers-du-groupe.html#questions">les réponses aux questions courantes</a>.</p>
 <h2>Les autres ateliers à côté</h2>
 <p>Pas de créneau à la bonne heure ? Demandez dans la même conversation si l’un de ces ateliers est libre.</p>
 <ul><li><a href="atelier-vegaone-paris-20-telegraphe.html">Paris 20e, 36 rue du Télégraphe</a> : 1,0 km, 4 minutes en voiture hors bouchons</li><li><a href="atelier-vegaone-paris-20-gambetta.html">Paris 20e, 6 place Gambetta</a> : 2,0 km, 7 minutes en voiture hors bouchons</li><li><a href="atelier-vegaone-paris-19-cavendish.html">Paris 19e, 10 rue Cavendish</a> : 2,3 km, 9 minutes en voiture hors bouchons</li></ul>
