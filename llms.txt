@@ -178,3 +178,4 @@
 - [Bugs d’iOS 27 : ce qui est confirmé, ce qui est une rumeur, quoi faire](https://reparation-ecran-iphone-a-domicile-idf.fr/blog-bugs-ios-27-iphone.html)
 - [Écran OLED marqué : comprendre l’image fantôme et l’éviter](https://reparation-ecran-iphone-a-domicile-idf.fr/blog-ecran-oled-marque-burn-in.html)
 - [Dans les coulisses d’un changement d’écran d’iPhone, étape par étape](https://reparation-ecran-iphone-a-domicile-idf.fr/blog-coulisses-remplacement-ecran-iphone.html)
+- [Réparation iPad à domicile, Paris et Île-de-France](https://reparation-ecran-iphone-a-domicile-idf.fr/reparation-ipad-a-domicile.html)
