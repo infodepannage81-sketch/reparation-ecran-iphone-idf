@@ -1,5 +1,12 @@
 User-agent: *
 Allow: /
+# Anciens liens du formulaire (ce ne sont pas des pages)
+Disallow: /?zone=
+Disallow: /?ville=
+Disallow: /?panne=
+Disallow: /?ordi
+Disallow: /?modele=
+Disallow: /?marque=
 
 # Moteurs de recherche et assistants IA : bienvenus
 User-agent: OAI-SearchBot
@@ -11,5 +18,11 @@ User-agent: ClaudeBot
 User-agent: PerplexityBot
 User-agent: Bingbot
 Allow: /
+Disallow: /?zone=
+Disallow: /?ville=
+Disallow: /?panne=
+Disallow: /?ordi
+Disallow: /?modele=
+Disallow: /?marque=
 
 Sitemap: https://reparation-ecran-iphone-a-domicile-idf.fr/sitemap.xml
